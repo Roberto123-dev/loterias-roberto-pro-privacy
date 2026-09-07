@@ -127,6 +127,8 @@
     color: var(--ink-soft);
   }
 
+  .callout p { color: var(--ink-soft); margin: 0; }
+
   .contact-card {
     background: var(--clover-deep);
     color: #FFFFFF;
@@ -165,7 +167,7 @@
     </div>
     <h1>Política de Privacidade</h1>
     <p class="subtitle">Este documento explica, em linguagem simples, quais dados o aplicativo Loterias Roberto Pro coleta e como eles são utilizados.</p>
-    <span class="updated">Última atualização: 6 de julho de 2026</span>
+    <span class="updated">Última atualização: 7 de setembro de 2026</span>
   </header>
 
   <section>
@@ -181,12 +183,13 @@
   <section>
     <h2><span class="num">03</span> Quais dados coletamos</h2>
     <p>O aplicativo <strong>não exige cadastro, login ou conta de usuário</strong>. Não coletamos nome, e-mail, CPF ou qualquer dado de identificação pessoal.</p>
-    <p>O único dado coletado é:</p>
+    <p>O que o aplicativo envia ao nosso servidor é:</p>
     <ul>
-      <li><strong>Token de notificação push do dispositivo</strong> — um identificador técnico gerado automaticamente pelo Expo/Firebase Cloud Messaging, usado exclusivamente para enviar notificações sobre novos resultados de sorteios. Esse token não contém nome, e-mail ou qualquer informação que identifique você pessoalmente.</li>
+      <li><strong>Token de notificação push do dispositivo</strong> — um identificador técnico gerado automaticamente pelo Expo/Firebase Cloud Messaging, usado exclusivamente para enviar notificações sobre novos resultados de sorteios. Junto com ele são enviados a versão do aplicativo e o sistema operacional, para sabermos quais versões continuam em uso. Esse token não contém nome, e-mail ou qualquer informação que identifique você pessoalmente, e não está associado a nenhuma conta — não existem contas neste aplicativo.</li>
+      <li><strong>Registros de acesso do servidor</strong> — como em qualquer serviço acessado pela internet, a plataforma que hospeda nosso servidor registra dados técnicos das requisições, como endereço IP. Esses registros são gerados e mantidos pela infraestrutura de hospedagem, segundo a política dela, e não são usados por nós para identificar ou acompanhar usuários.</li>
     </ul>
     <div class="callout">
-      Esse token só é criado e enviado ao nosso servidor se você autorizar notificações push nas permissões do seu aparelho. Se você não conceder essa permissão, nenhum dado é coletado.
+      <p>O token só é criado e enviado ao nosso servidor se você autorizar notificações push nas permissões do seu aparelho. <strong>Se você não conceder essa permissão, nenhum token é gerado nem enviado.</strong></p>
     </div>
   </section>
 
@@ -197,37 +200,44 @@
       <li>Não usamos ferramentas de analytics ou rastreamento de comportamento (Google Analytics, Firebase Analytics, Crashlytics ou similares).</li>
       <li>Não exibimos anúncios de terceiros.</li>
       <li>Não há compras ou assinaturas dentro do aplicativo.</li>
-      <li>Jogos, bolões e números salvos por você ficam armazenados <strong>apenas localmente no seu aparelho</strong> — não são enviados aos nossos servidores nem compartilhados com terceiros.</li>
+      <li><strong>Jogos, bolões e números salvos por você nunca são enviados aos nossos servidores</strong> nem compartilhados com terceiros. Eles ficam gravados no seu próprio aparelho, e é o aplicativo, dentro dele, que decide se deve exibir uma notificação — o nosso servidor não sabe quais jogos você tem.</li>
     </ul>
+    <div class="callout">
+      <p><strong>Uma ressalva sobre o backup do Android.</strong> Como todo aplicativo Android com as configurações padrão do sistema, os dados que o Loterias Roberto Pro guarda no aparelho — inclusive seus jogos e bolões, com os nomes que você deu a eles — podem ser copiados automaticamente pelo Backup do Google para o Google Drive da sua própria conta. Isso é um recurso do sistema Android, e não do nosso aplicativo: <strong>nós não temos acesso a esse backup</strong>, e ele serve para que você não perca seus dados ao trocar de aparelho. Você pode desativá-lo quando quiser, em Configurações do Android, na seção de Backup.</p>
+    </div>
   </section>
 
   <section>
     <h2><span class="num">05</span> Serviços de terceiros utilizados</h2>
-    <p>Para viabilizar as notificações push, o app depende de dois serviços de infraestrutura, cada um com sua própria política de privacidade:</p>
+    <p>O aplicativo depende de três serviços de infraestrutura, cada um com sua própria política de privacidade:</p>
     <ul>
-      <li><strong>Expo / EAS</strong> — plataforma usada para construir o app e intermediar o envio de notificações. <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Política de privacidade da Expo</a>.</li>
+      <li><strong>Expo / EAS</strong> — plataforma usada para construir o aplicativo e intermediar o envio de notificações. <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Política de privacidade da Expo</a>.</li>
       <li><strong>Firebase Cloud Messaging (Google)</strong> — serviço do Google responsável pela entrega técnica das notificações em dispositivos Android. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidade do Google</a>.</li>
+      <li><strong>Railway</strong> — plataforma de nuvem onde o servidor do aplicativo está hospedado. É por ela que passam as consultas de resultados e o registro de notificações. <a href="https://railway.com/legal/privacy" target="_blank" rel="noopener">Política de privacidade da Railway</a>.</li>
     </ul>
-    <p>Os resultados de loteria exibidos no app são obtidos a partir de dados públicos divulgados pela Caixa Econômica Federal.</p>
+    <p>Os resultados de loteria exibidos no aplicativo são obtidos a partir de dados públicos divulgados pela Caixa Econômica Federal. O aplicativo não se comunica diretamente com a Caixa, e nenhum dado seu é enviado a ela.</p>
   </section>
 
   <section>
-    <h2><span class="num">06</span> Armazenamento e segurança</h2>
+    <h2><span class="num">06</span> Armazenamento, segurança e prazo de guarda</h2>
     <p>Os tokens de notificação são armazenados em um banco de dados protegido, hospedado em infraestrutura de nuvem, e utilizados exclusivamente para a finalidade descrita nesta política. Adotamos medidas técnicas razoáveis para proteger esses dados contra acesso não autorizado.</p>
+    <p><strong>Por quanto tempo guardamos.</strong> Não há prazo fixo: o registro existe enquanto o aplicativo estiver instalado no seu aparelho com as notificações autorizadas. Ele é apagado automaticamente do nosso banco de dados quando o serviço de notificações informa que o aplicativo foi desinstalado — o que acontece no primeiro envio de notificação depois da desinstalação, normalmente em poucos dias.</p>
+    <p>Os jogos, os bolões e o histórico de concursos ficam gravados no seu aparelho e desaparecem quando você os exclui dentro do aplicativo ou desinstala o aplicativo. Veja a ressalva sobre o backup do Android na seção 04.</p>
   </section>
 
-<section>
-  <h2 id="exclusao-dados"><span class="num">07</span> Seus direitos e como solicitar a exclusão dos seus dados (LGPD)</h2>
-  <p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a exclusão do seu token de notificação a qualquer momento.</p>
-  <p><strong>Como solicitar:</strong></p>
-  <ol>
-    <li>Envie um e-mail para <a href="mailto:robertosantosloteria@gmail.com">robertosantosloteria@gmail.com</a> com o assunto "Exclusão de dados — Loterias Roberto Pro".</li>
-    <li>Não é necessário informar nome, CPF ou qualquer dado pessoal — apenas confirme que deseja excluir o token de notificação associado ao seu aparelho.</li>
-    <li>A solicitação é processada em até 15 dias úteis, com confirmação por e-mail.</li>
-  </ol>
-  <p><strong>O que é excluído:</strong> o token de notificação push é removido permanentemente do banco de dados do aplicativo.</p>
-  <p><strong>O que não é excluído:</strong> como o app não coleta nome, e-mail, CPF ou qualquer identificação pessoal, não existem outros dados armazenados para excluir. Jogos e bolões salvos localmente podem ser apagados a qualquer momento diretamente no app ou desinstalando-o.</p>
-</section>
+  <section>
+    <h2 id="exclusao-dados"><span class="num">07</span> Seus direitos e como excluir seus dados (LGPD)</h2>
+    <p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode excluir a qualquer momento os dados relacionados ao seu uso do aplicativo.</p>
+    <p><strong>A forma direta e imediata é desinstalar o aplicativo.</strong> Ao desinstalar:</p>
+    <ul>
+      <li>Os jogos, os bolões e todos os demais dados guardados no aparelho são removidos junto com o aplicativo.</li>
+      <li>O token de notificação é <strong>apagado automaticamente</strong> do nosso banco de dados assim que o serviço de notificações informa que o aplicativo não está mais instalado — em geral poucos dias depois, no primeiro envio de notificação. Você não precisa pedir nada nem esperar resposta.</li>
+    </ul>
+    <p>Se preferir parar de enviar o token sem desinstalar, basta revogar a permissão de notificações nas configurações do aparelho: o aplicativo deixa de gerar e de enviar o token.</p>
+    <div class="callout">
+      <p><strong>Sobre pedidos por e-mail.</strong> Como o aplicativo não coleta nome, e-mail, CPF nem qualquer identificação pessoal, o registro guardado no nosso banco de dados não pode ser localizado a partir de uma mensagem de e-mail — não existe, do nosso lado, nenhuma informação que ligue um endereço de e-mail a um aparelho. É por isso que a desinstalação é o caminho efetivo de exclusão. Ainda assim, para dúvidas sobre seus dados ou para exercer qualquer outro direito previsto na LGPD, escreva para <a href="mailto:robertosantosloteria@gmail.com">robertosantosloteria@gmail.com</a>; respondemos em até 15 dias úteis.</p>
+    </div>
+  </section>
 
   <section>
     <h2><span class="num">08</span> Crianças e adolescentes</h2>
@@ -243,7 +253,7 @@
     <h2><span class="num">10</span> Contato</h2>
     <div class="contact-card">
       <p>Dúvidas sobre privacidade ou solicitações relacionadas aos seus dados:</p>
-      <p><a href="mailto:robertosantosloterias@gmail.com">robertosantosloterias@gmail.com</a></p>
+      <p><a href="mailto:robertosantosloteria@gmail.com">robertosantosloteria@gmail.com</a></p>
     </div>
   </section>
 
